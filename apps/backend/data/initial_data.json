@@ -1,0 +1,60 @@
+{
+  "manufacturers": [
+    {
+      "name": "Bandai",
+      "type": "BANDAI"
+    },
+    {
+      "name": "Motor Nuclear",
+      "type": "MOTOR_NUCLEAR"
+    },
+    {
+      "name": "XingDong",
+      "type": "GK_THIRD_PARTY"
+    }
+  ],
+  "kits": [
+    {
+      "name": "MG Strike Gundam RM",
+      "manufacturer_name": "Bandai",
+      "grade": "MG",
+      "scale": "1/100",
+      "attributes": {
+        "skeleton_type": "Strike-FM",
+        "version": "RM",
+        "release_type": "Regular"
+      },
+      "image_url": "https://raw.githubusercontent.com/TraeAI/assets/main/mecha-core/strike-rm.jpg",
+      "description": "Master Grade Strike Gundam Ver.RM, featuring the updated internal frame and improved proportions.",
+      "price": 4500
+    },
+    {
+      "name": "MG Freedom Gundam 2.0",
+      "manufacturer_name": "Bandai",
+      "grade": "MG",
+      "scale": "1/100",
+      "attributes": {
+        "skeleton_type": "Freedom-FM",
+        "version": "2.0",
+        "release_type": "Regular"
+      },
+      "image_url": "https://raw.githubusercontent.com/TraeAI/assets/main/mecha-core/freedom-2.0.jpg",
+      "description": "Master Grade Freedom Gundam 2.0, known for its extreme articulation and detail.",
+      "price": 4800
+    },
+    {
+      "name": "AoBing",
+      "manufacturer_name": "Motor Nuclear",
+      "grade": "Non-Scale",
+      "scale": "Non-Scale",
+      "attributes": {
+        "batch_qc_notes": "Good joints",
+        "alloy_ratio": "High",
+        "special_effect": "Dragon"
+      },
+      "image_url": "https://raw.githubusercontent.com/TraeAI/assets/main/mecha-core/aobing.jpg",
+      "description": "Motor Nuclear's AoBing, featuring die-cast parts and a dragon effect piece.",
+      "price": 12800
+    }
+  ]
+}
