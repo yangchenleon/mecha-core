@@ -1,0 +1,22 @@
+[
+  {
+    "manufacturer": "摩动核",
+    "name": "白起",
+    "type": "MOTOR_NUCLEAR"
+  },
+  {
+    "manufacturer": "星动",
+    "name": "沙扎比",
+    "type": "OTHER"
+  },
+  {
+    "manufacturer": "和模线",
+    "name": "雷神",
+    "type": "OTHER"
+  },
+  {
+    "manufacturer": "橘猫工业",
+    "name": "宇宙骑士",
+    "type": "OTHER"
+  }
+]

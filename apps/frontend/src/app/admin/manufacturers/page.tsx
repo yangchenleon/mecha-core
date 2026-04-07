@@ -52,7 +52,7 @@ import * as z from "zod";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
-  type: z.enum(["BANDAI", "MOTOR_NUCLEAR"]),
+  type: z.enum(["BANDAI", "MOTOR_NUCLEAR", "OTHER"]),
 });
 
 export default function ManufacturersPage() {
@@ -226,6 +226,7 @@ export default function ManufacturersPage() {
                         <SelectContent>
                           <SelectItem value="BANDAI">BANDAI</SelectItem>
                           <SelectItem value="MOTOR_NUCLEAR">MOTOR_NUCLEAR</SelectItem>
+                          <SelectItem value="OTHER">OTHER</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />

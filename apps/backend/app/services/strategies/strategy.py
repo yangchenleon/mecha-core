@@ -56,6 +56,20 @@ class MotorNuclearStrategy(BaseStrategy):
         }
 
 
+class OtherStrategy(BaseStrategy):
+    """
+    Strategy for Other Third Party Kits.
+    """
+    
+    def get_specific_fields(self, attributes: Dict[str, Any]) -> Dict[str, Any]:
+        return {
+            "raw_data": attributes.get("raw_data")
+        }
+
+    def validate(self, attributes: Dict[str, Any], db: Optional[Session] = None) -> None:
+        pass
+
+
 class StrategyFactory:
     """
     Factory to create the appropriate strategy instance based on manufacturer type.
@@ -66,6 +80,7 @@ class StrategyFactory:
         strategies = {
             "BANDAI": BandaiStrategy(),
             "MOTOR_NUCLEAR": MotorNuclearStrategy(),
+            "OTHER": OtherStrategy()
         }
         
         strategy = strategies.get(manufacturer_type)

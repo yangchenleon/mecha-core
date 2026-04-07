@@ -7,6 +7,7 @@ from app.models.base import Base
 class ManufacturerType(str, Enum):
     BANDAI = 'BANDAI'
     MOTOR_NUCLEAR = 'MOTOR_NUCLEAR'
+    OTHER = 'OTHER'
 
 class Manufacturer(Base):
     __tablename__ = "manufacturers"

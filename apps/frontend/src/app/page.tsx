@@ -13,6 +13,8 @@ export default async function Home() {
         return { bg: 'bg-red-50 dark:bg-red-950/20', border: 'border-red-200 dark:border-red-900', text: 'text-red-700 dark:text-red-400' };
       case 'MOTOR_NUCLEAR':
         return { bg: 'bg-yellow-50 dark:bg-yellow-950/20', border: 'border-yellow-200 dark:border-yellow-900', text: 'text-yellow-700 dark:text-yellow-400' };
+      case 'OTHER':
+        return { bg: 'bg-slate-50 dark:bg-slate-800/50', border: 'border-slate-300 dark:border-slate-700', text: 'text-slate-800 dark:text-slate-300' };
       default:
         return { bg: 'bg-slate-50 dark:bg-slate-900', border: 'border-slate-200 dark:border-slate-800', text: 'text-slate-700 dark:text-slate-400' };
     }
