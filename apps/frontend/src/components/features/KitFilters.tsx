@@ -10,6 +10,7 @@ import { Search, X } from "lucide-react";
 interface Manufacturer {
   id: number;
   name: string;
+  type: string;
 }
 
 export function KitFilters({ manufacturers }: { manufacturers: Manufacturer[] }) {
@@ -35,6 +36,9 @@ export function KitFilters({ manufacturers }: { manufacturers: Manufacturer[] })
     { value: "online", label: "オンライン" },
     { value: "other", label: "その他(限定品)" }
   ];
+
+  const selectedManufacturerData = manufacturers.find(m => String(m.id) === currentManufacturer);
+  const isBandai = selectedManufacturerData?.type === 'BANDAI';
 
   const updateFilters = (key: string, value: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -90,38 +94,6 @@ export function KitFilters({ manufacturers }: { manufacturers: Manufacturer[] })
       </div>
 
       <div className="space-y-4">
-        <h3 className="font-semibold text-sm tracking-wider text-muted-foreground uppercase">骨架与级别 (Grade)</h3>
-        <div className="flex flex-wrap gap-2">
-          {grades.map(grade => (
-            <Badge 
-              key={grade}
-              variant={currentGrade === grade ? "default" : "outline"}
-              className={`cursor-pointer transition-colors px-3 py-1 text-xs ${currentGrade === grade ? "hover:bg-primary/90" : "hover:bg-secondary"}`}
-              onClick={() => updateFilters("grade", currentGrade === grade ? "" : grade)}
-            >
-              {grade}
-            </Badge>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        <h3 className="font-semibold text-sm tracking-wider text-muted-foreground uppercase">发售渠道 (Tags)</h3>
-        <div className="flex flex-wrap gap-2">
-          {tagOptions.map(tag => (
-            <Badge 
-              key={tag.value}
-              variant={currentTag === tag.value ? "default" : "outline"}
-              className={`cursor-pointer transition-colors px-3 py-1 text-xs ${currentTag === tag.value ? "hover:bg-primary/90" : "hover:bg-secondary"}`}
-              onClick={() => updateFilters("tag", currentTag === tag.value ? "" : tag.value)}
-            >
-              {tag.label}
-            </Badge>
-          ))}
-        </div>
-      </div>
-
-      <div className="space-y-4">
         <h3 className="font-semibold text-sm tracking-wider text-muted-foreground uppercase">模型厂商</h3>
         <div className="flex flex-col space-y-1.5">
           {manufacturers.map(m => (
@@ -136,6 +108,42 @@ export function KitFilters({ manufacturers }: { manufacturers: Manufacturer[] })
           ))}
         </div>
       </div>
+
+      {(!currentManufacturer || isBandai) && (
+        <div className="space-y-4">
+          <h3 className="font-semibold text-sm tracking-wider text-muted-foreground uppercase">骨架与级别 (Grade)</h3>
+          <div className="flex flex-wrap gap-2">
+            {grades.map(grade => (
+              <Badge 
+                key={grade}
+                variant={currentGrade === grade ? "default" : "outline"}
+                className={`cursor-pointer transition-colors px-3 py-1 text-xs ${currentGrade === grade ? "hover:bg-primary/90" : "hover:bg-secondary"}`}
+                onClick={() => updateFilters("grade", currentGrade === grade ? "" : grade)}
+              >
+                {grade}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {(!currentManufacturer || isBandai) && (
+        <div className="space-y-4">
+          <h3 className="font-semibold text-sm tracking-wider text-muted-foreground uppercase">发售渠道 (Tags)</h3>
+          <div className="flex flex-wrap gap-2">
+            {tagOptions.map(tag => (
+              <Badge 
+                key={tag.value}
+                variant={currentTag === tag.value ? "default" : "outline"}
+                className={`cursor-pointer transition-colors px-3 py-1 text-xs ${currentTag === tag.value ? "hover:bg-primary/90" : "hover:bg-secondary"}`}
+                onClick={() => updateFilters("tag", currentTag === tag.value ? "" : tag.value)}
+              >
+                {tag.label}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
