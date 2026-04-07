@@ -14,6 +14,8 @@ const getManufacturerBadgeColor = (type: ManufacturerType) => {
       return 'bg-red-600 hover:bg-red-700'; // Bandai Red
     case 'MOTOR_NUCLEAR':
       return 'bg-yellow-500 hover:bg-yellow-600 text-black'; // Motor Nuclear Gold
+    case 'OTHER':
+      return 'bg-slate-600 hover:bg-slate-700 text-white';
     default:
       return 'bg-gray-500';
   }
@@ -23,6 +25,7 @@ const getManufacturerLabel = (type: ManufacturerType) => {
   switch (type) {
     case 'BANDAI': return '万代';
     case 'MOTOR_NUCLEAR': return '摩动核';
+    case 'OTHER': return '其他/国产';
     default: return type;
   }
 };
@@ -60,9 +63,14 @@ export function KitCard({ kit }: KitCardProps) {
         </div>
         <CardHeader className="p-4 pb-2">
           <div className="flex items-center justify-between mb-1">
-            <Badge variant="outline" className="text-xs font-semibold px-2">
-              {kit.grade}
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Badge variant="outline" className="text-xs font-semibold px-2">
+                {kit.grade}
+              </Badge>
+              {kit.attributes && 'product_id' in kit.attributes && (
+                <span className="text-[10px] font-mono text-muted-foreground/60">{kit.attributes.product_id as string}</span>
+              )}
+            </div>
             {kit.scale && (
               <span className="text-xs text-muted-foreground font-medium">{kit.scale}</span>
             )}

@@ -1,6 +1,7 @@
-export type ManufacturerType = 'BANDAI' | 'MOTOR_NUCLEAR';
+export type ManufacturerType = 'BANDAI' | 'MOTOR_NUCLEAR' | 'OTHER';
 
 export interface BandaiAttributes {
+  product_id?: string;
   series: string;
   version: string;
   skeleton_type?: string;
@@ -10,13 +11,19 @@ export interface BandaiAttributes {
 }
 
 export interface MotorAttributes {
+  product_id?: string;
   alloy_content: string;
   gallery?: string[];
   tags?: string[];
   raw_data?: any;
 }
 
-export type KitAttributes = BandaiAttributes | MotorAttributes | Record<string, unknown>;
+export interface OtherAttributes {
+  product_id?: string;
+  raw_data?: any;
+}
+
+export type KitAttributes = BandaiAttributes | MotorAttributes | OtherAttributes | Record<string, unknown>;
 
 export interface Manufacturer {
   id: number;

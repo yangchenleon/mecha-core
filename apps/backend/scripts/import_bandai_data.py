@@ -13,6 +13,51 @@ sys.path.append("/app")
 # Also try relative path for local dev
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
+# Load data governance mappings
+TAG_MAPPING_FILE = Path("/app/data/tag_mapping.json")
+try:
+    with open(TAG_MAPPING_FILE, 'r', encoding='utf-8') as f:
+        governance_data = json.load(f)
+        TAG_MAPPING = governance_data.get("global_mapping", {})
+        SPECIFIC_OVERRIDES = governance_data.get("specific_overrides", {})
+except FileNotFoundError:
+    print(f"Warning: Tag mapping file not found at {TAG_MAPPING_FILE}, using defaults.")
+    TAG_MAPPING = {}
+    SPECIFIC_OVERRIDES = {}
+
+def apply_tag_governance(product_id, raw_tags):
+    """
+    Apply data governance rules to tags.
+    """
+    # 1. Check for specific product overrides first
+    if product_id in SPECIFIC_OVERRIDES:
+        override_rules = SPECIFIC_OVERRIDES[product_id]
+        if "set_tags" in override_rules:
+            # If set_tags is provided, it completely replaces the raw tags
+            print(f"Governance: Applied specific override for {product_id}, replacing tags.")
+            return override_rules["set_tags"]
+        
+        # Alternatively, could implement add_tags, remove_tags here
+
+    cleaned_tags = set()
+    for tag in raw_tags:
+        tag = tag.strip().lower()
+        if not tag:
+            continue
+        
+        # 1. Look up in mapping dictionary
+        if tag in TAG_MAPPING:
+            mapped_tag = TAG_MAPPING[tag]
+            if mapped_tag: # If mapped to None/empty string, it means "drop this tag"
+                cleaned_tags.add(mapped_tag)
+        else:
+            # 2. If it's an unrecognized tag, you can decide to keep it, drop it, or map to 'other'
+            # Here we keep it as is, but log a warning so you can update the mapping file later
+            print(f"Warning: Unrecognized tag '{tag}' found. Consider adding it to tag_mapping.json")
+            cleaned_tags.add(tag)
+            
+    return list(cleaned_tags)
+
 # Detect environment and set configuration BEFORE importing app modules
 # Check if running in container or on host
 if os.path.exists("/mnt/scraper_data"):
@@ -161,7 +206,10 @@ def process_kit(db: Session, kit_path: Path):
         # We don't check for existing kit because we clear the DB first
         # We also store product_id in attributes to ensure it's kept as the unique identifier
         tags_str = data.get("product_tag", "")
-        tags = [t.strip() for t in tags_str.split(";")] if tags_str else []
+        raw_tags = [t.strip() for t in tags_str.split(";")] if tags_str else []
+        
+        # Apply data governance using product_id
+        tags = apply_tag_governance(product_id, raw_tags)
         
         kit = Kit(
             name=name,

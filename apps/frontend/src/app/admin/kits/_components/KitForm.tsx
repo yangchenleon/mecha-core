@@ -150,6 +150,25 @@ export function KitForm({ initialData }: KitFormProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 max-w-3xl">
+         {initialData?.attributes && 'product_id' in initialData.attributes && (
+           <div className="bg-muted/50 p-4 rounded-md border flex items-center justify-between">
+             <div>
+               <h3 className="text-sm font-medium text-muted-foreground">Product ID (Data Governance Key)</h3>
+               <p className="text-lg font-mono mt-1">{initialData.attributes.product_id as string}</p>
+             </div>
+             <Button 
+               type="button" 
+               variant="outline" 
+               size="sm"
+               onClick={() => {
+                 navigator.clipboard.writeText(initialData.attributes.product_id as string);
+                 toast.success("Product ID copied to clipboard");
+               }}
+             >
+               Copy ID
+             </Button>
+           </div>
+         )}
          <FormField
           control={form.control}
           name="manufacturer_id"

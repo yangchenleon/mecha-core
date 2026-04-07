@@ -57,8 +57,13 @@ export default async function KitDetailPage({ params }: PageProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <Badge variant="outline" className="text-sm px-3 py-1">{kit.manufacturer.name}</Badge>
+              {kit.attributes && 'product_id' in kit.attributes && (
+                <span className="text-xs font-mono text-muted-foreground bg-muted/50 px-2 py-0.5 rounded">
+                  ID: {kit.attributes.product_id as string}
+                </span>
+              )}
               {kit.updated_at && (
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground ml-auto">
                   更新于 {new Date(kit.updated_at).toLocaleDateString()}
                 </span>
               )}

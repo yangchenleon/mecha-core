@@ -1,0 +1,22 @@
+{
+  "global_mapping": {
+    "general": "general",
+    "premium": "premium",
+    "gbase": "gbase",
+    "event": "event",
+    "sidef": "sidef",
+    "online": "online",
+    "other": "other"
+  },
+  "specific_overrides": {
+    "01_4826": {
+      "set_tags": ["other"]
+    },
+    "01_2531": {
+      "set_tags": ["other"]
+    },
+    "01_3307": {
+      "set_tags": ["other"]
+    }
+  }
+}
